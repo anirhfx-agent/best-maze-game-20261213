@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ember Labyrinth — a maze adventure</title>
+<meta name="description" content="Ember Labyrinth: a procedurally generated maze adventure. Find the key, dodge the wardens, and escape ten shifting labyrinths.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Ember Labyrinth</h1>
+        <p id="level-name">Level 1 · Verdant Halls</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">0:00</span></div>
+      <div class="hud-item"><span class="hud-label">Gems</span><span id="hud-gems" class="hud-value">0/0</span></div>
+      <div class="hud-item"><span class="hud-label">Key</span><span id="hud-key" class="hud-value key-missing">—</span></div>
+      <div class="hud-item"><span class="hud-label">Hearts</span><span id="hud-hearts" class="hud-value hearts">♥♥♥</span></div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-help" class="icon-btn" title="How to play (H)" aria-label="How to play">?</button>
+      <button id="btn-sound" class="icon-btn" title="Toggle sound (M)" aria-label="Toggle sound">♪</button>
+      <button id="btn-pause" class="icon-btn" title="Pause (P)" aria-label="Pause">❚❚</button>
+      <button id="btn-restart" class="icon-btn" title="Restart level (R)" aria-label="Restart level">↻</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="960" height="640" aria-label="Maze board"></canvas>
+      <div id="toast" class="hidden" role="status"></div>
+
+      <div id="overlay" class="hidden">
+        <div class="panel">
+          <h2 id="overlay-title">Ember Labyrinth</h2>
+          <p id="overlay-body"></p>
+          <div id="overlay-stars" class="stars hidden" aria-label="Star rating"></div>
+          <div id="overlay-stats" class="stats hidden"></div>
+          <div class="panel-actions">
+            <button id="overlay-primary" class="primary-btn">Start</button>
+            <button id="overlay-secondary" class="ghost-btn hidden">Level select</button>
+          </div>
+          <div id="level-grid" class="hidden" aria-label="Level select"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="card">
+        <h3>Minimap</h3>
+        <canvas id="minimap" width="260" height="180" aria-label="Minimap of explored maze"></canvas>
+        <p class="legend"><span class="dot dot-player"></span> you
+          <span class="dot dot-key"></span> key
+          <span class="dot dot-exit"></span> gate
+          <span class="dot dot-warden"></span> warden</p>
+      </div>
+      <div class="card">
+        <h3>Quest</h3>
+        <ul id="quest-list">
+          <li id="quest-key">Find the ember key</li>
+          <li id="quest-gems">Gather gems for bonus score</li>
+          <li id="quest-exit">Escape through the gate</li>
+        </ul>
+        <div id="power-row" class="hidden"><span id="power-label"></span><div class="power-bar"><div id="power-fill"></div></div></div>
+      </div>
+      <div class="card controls-card">
+        <h3>Controls</h3>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move</p>
+        <p>Click / tap a corridor to walk there · swipe on touch</p>
+        <p><kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>H</kbd> help · <kbd>M</kbd> sound</p>
+      </div>
+      <div class="card">
+        <h3>Progress</h3>
+        <p id="progress-line">Best score 0 · Levels cleared 0/10</p>
+        <button id="btn-levels" class="ghost-btn wide">Level select</button>
+      </div>
+    </aside>
+  </main>
+
+  <nav id="dpad" aria-label="Touch controls">
+    <button data-dir="up" aria-label="Move up">▲</button>
+    <div class="dpad-mid">
+      <button data-dir="left" aria-label="Move left">◀</button>
+      <button data-dir="down" aria-label="Move down">▼</button>
+      <button data-dir="right" aria-label="Move right">▶</button>
+    </div>
+  </nav>
+
+  <footer>
+    <p>Every labyrinth is generated fresh from its level seed — the same level always builds the same maze.
+       Wardens hunt by shortest path; a star makes you untouchable, frost stills them, and a lantern lifts the fog.</p>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
